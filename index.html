@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#e85d4c" />
+    <meta
+      name="description"
+      content="Pick a show, say where you stopped, get the long story short — plot turns and story beats up to that point."
+    />
+    <title>Long Story Short</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script>
+      /**
+       * Set your deployed recap endpoint, e.g. after Vercel:
+       *   https://your-project.vercel.app/api/recap
+       * Leave empty to use built-in demo text (no API key).
+       */
+      window.LSS_RECAP_API_URL = "";
+    </script>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <p class="eyebrow">Spoilers only up to where you stopped</p>
+      <h1 class="logo">Long Story Short</h1>
+      <p class="tagline">
+        Search a series, pick the last episode you watched — get a full recap
+        of twists, canon beats, and arcs up to that point.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel step" id="step-search" aria-labelledby="step-search-title">
+        <div class="step-badge" aria-hidden="true">1</div>
+        <h2 id="step-search-title" class="step-title">Find your show</h2>
+        <label class="field">
+          <span class="label">Search</span>
+          <input
+            type="search"
+            id="show-search"
+            name="q"
+            autocomplete="off"
+            placeholder="e.g. The Bear, Doctor Who…"
+            enterkeyhint="search"
+          />
+        </label>
+        <p class="hint" id="search-status" role="status"></p>
+        <ul class="show-list" id="search-results" aria-live="polite"></ul>
+      </section>
+
+      <section
+        class="panel step hidden"
+        id="step-pick"
+        aria-labelledby="step-pick-title"
+        hidden
+      >
+        <div class="step-badge" aria-hidden="true">2</div>
+        <h2 id="step-pick-title" class="step-title">Where did you leave off?</h2>
+
+        <article class="show-card" id="selected-card">
+          <div class="show-card__media" id="poster-wrap">
+            <img id="poster-img" alt="" class="show-card__poster" hidden />
+            <div id="poster-fallback" class="show-card__fallback">TV</div>
+          </div>
+          <div class="show-card__body">
+            <h3 class="show-card__title" id="selected-title">—</h3>
+            <p class="show-card__meta" id="selected-meta"></p>
+            <button type="button" class="linkish" id="change-show">
+              ← Pick a different show
+            </button>
+          </div>
+        </article>
+
+        <div class="pick-grid">
+          <label class="field">
+            <span class="label">Season</span>
+            <select id="season-select" disabled></select>
+          </label>
+          <label class="field">
+            <span class="label">Episode</span>
+            <select id="episode-select" disabled></select>
+          </label>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="include-specials" />
+          <span>Include specials (season 0)</span>
+        </label>
+
+        <button type="button" class="btn btn-primary" id="btn-recap" disabled>
+          Long story short…
+        </button>
+      </section>
+
+      <section
+        class="panel step hidden"
+        id="step-recap"
+        aria-labelledby="step-recap-title"
+        hidden
+      >
+        <div class="step-badge" aria-hidden="true">3</div>
+        <h2 id="step-recap-title" class="step-title">Your recap</h2>
+        <p class="hint recap-lede">
+          Spoilers through your stopping point — nothing beyond.
+        </p>
+        <div class="recap-box">
+          <pre class="recap-text" id="recap-output">Pick a show and a stopping
+episode, then tap the button.</pre>
+        </div>
+        <p class="hint" id="recap-status" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Heads up:</strong> Recaps use AI when you connect an API.
+        TVMaze episode text is often short or missing; the model fills gaps from
+        its knowledge — double-check against what you remember.
+      </p>
+      <p class="footer-meta">
+        Data from <a href="https://www.tvmaze.com/api">TVMaze</a> · Made for
+        fun weekend watching
+      </p>
+    </footer>
+
+    <script src="./js/tvmaze.js" defer></script>
+    <script src="./js/prompt.js" defer></script>
+    <script src="./js/recap.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
